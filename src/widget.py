@@ -16,3 +16,12 @@ def mask_account_card(account_card_str: str) -> str | None:
     )
 
     return f"{type_} {masked_value}" if masked_value is not None else None
+
+from datetime import datetime
+
+def get_date(iso_string: str) -> str | None:
+    try:
+        dt = datetime.fromisoformat(iso_string)
+        return dt.strftime("%d.%m.%Y")
+    except ValueError:
+        return None
