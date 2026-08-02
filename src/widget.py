@@ -1,4 +1,7 @@
+from datetime import datetime
+
 from src.masks import get_mask_account, get_mask_card_number
+
 
 def mask_account_card(account_card_str: str) -> str | None:
     parts = account_card_str.split(" ", maxsplit=1)
@@ -10,14 +13,13 @@ def mask_account_card(account_card_str: str) -> str | None:
 
     # Проверяем длину номера для выбора функции маскировки
     masked_value = (
-        get_mask_card_number(number) if len(number) == 16 else
-        get_mask_account(number) if len(number) >= 4 else
-        None
+        get_mask_card_number(number)
+        if len(number) == 16
+        else get_mask_account(number) if len(number) >= 4 else None
     )
 
     return f"{type_} {masked_value}" if masked_value is not None else None
 
-from datetime import datetime
 
 def get_date(iso_string: str) -> str | None:
     try:
