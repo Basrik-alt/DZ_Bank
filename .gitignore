@@ -1,0 +1,17 @@
+# Игнорируем виртуальное окружение Poetry
+.venv/
+poetry.lock
+
+# Стандартные временные файлы Python
+__pycache__
+*.py[cod]
+*$py.class
+
+# Файлы среды разработки PyCharm
+.idea/
+
+# Другие общие исключения
+.DS_Store # Для macOS
+Thumbs.db # Для Windows
+*.log
+*.sqlite3
