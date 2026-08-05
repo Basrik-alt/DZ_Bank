@@ -13,3 +13,5 @@ ignore =
 # Проверять только эти категории ошибок
 select =
     C,E,F,W,I
+
+extend_ignore = E402

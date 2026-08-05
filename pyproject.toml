@@ -36,3 +36,6 @@ strict = false  # Не использовать строгий режим
 python = "^3.12"
 types-setuptools = "^65"
 types-python-dateutil = "^2.8"
+
+[tool.poetry]
+packages = [{ include = "src" }]
