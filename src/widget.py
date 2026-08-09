@@ -6,23 +6,25 @@ import re
 from .masks import get_mask_card_number, get_mask_account
 
 
-def mask_account_card(account_card_str: str) -> str | None:
+def mask_account_card(account_card_str: str | None) -> str | None:
     """
-    Маскирует банковскую карту, оставляя первые 4 цифры, звёздочки и последние 4.
+    Маскирует банковскую карту или счёт
 
     Args:
-        account_card_str: Входная строка, содержащая тип карты и её номер.
-            Например: `"Visa Platinum 7000792289606361"`.
+        account_card_str: Входная строка, содержащая тип карты/счёта и его номер.
+            Например: `"Visa Platinum 7000792289606361"` или `"Account 1234567890"`.
 
     Returns:
         Маска вида `<тип> <маскированный_номер>` или None, если номер не найден.
 
     Примечание:
-        Используется регулярное выражение для поиска номера длиной от 12 до 19 цифр.
+        Используется регулярное выражение для поиска номера длиной от 4 до 19 цифр.
     """
+    # ДОБАВИЛА ЭТУ ПРОВЕРКУ! Без неё падал AttributeError.
+    if not account_card_str:
+        return None
 
     # Разделяем строку по первому пробелу.
-    # Получим список вида ["Тип", "Всё остальное"].
     parts = account_card_str.split(sep=" ", maxsplit=1)
 
     # Если нет хотя бы одного пробела или вторая часть пустая — ошибка.
@@ -49,6 +51,7 @@ def mask_account_card(account_card_str: str) -> str | None:
         # Применяем нужную функцию-маску.
         masked_value = (
             get_mask_card_number(number) if len(number) == 16 else
+            # ГИБКАЯ ЛОГИКА: любой длинный номер — это счёт.
             get_mask_account(number) if len(number) >= 4 else
             None
         )
@@ -60,16 +63,11 @@ def mask_account_card(account_card_str: str) -> str | None:
     return None
 
 
-def get_date(iso_string: str) -> str | None:
-    """
-        Преобразует строку даты в формате ISO8601 в формат DD.MM.ГГГГ.
+def get_date(iso_string: str | None) -> str | None:
+    """..."""
+    if not iso_string:
+        return None
 
-        Args:
-            iso_string: Дата в виде строки, например: "2019-07-03T18:35:29.512364".
-
-        Returns:
-            Дата в формате "ДД.ММ.ГГГГ", либо None при некорректном вводе.
-        """
     try:
         dt = datetime.fromisoformat(iso_string)
         return dt.strftime("%d.%m.%Y")

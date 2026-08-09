@@ -1,47 +1,39 @@
 """Модуль обработки банковских операций."""
 
-from typing import List, Dict
+import typing
 
-
-def filter_by_state(
-        operations: List[Dict[str, str]],
-        state: str = "EXECUTED"
-) -> List[Dict[str, str]]:
+# Типы указываются прямо в аннотациях, а не через import List / Dict.
+def filter_by_state(operations: "list[dict[str, str]]",
+                    state: str = "EXECUTED") -> list[dict[str, str]]:
     """
-        Возвращает список операций, у которых ключ 'state'
-        соответствует переданному значению.
+    Возвращает список операций, у которых ключ 'state'
+    соответствует переданному значению И дата НЕ пустая.
 
-        Args:
-            operations: Список словарей-операций.
+    Args:
+        operations: Список словарей-операций.
+        state: Статус операции для фильтра. По умолчанию — EXECUTED.
 
-            state: Статус операции для фильтра. По умолчанию — EXECUTED.
-                Функция вернёт только те операции, где значение ключа 'state'
-                совпадает со значением этого аргумента.
-
-        Returns:
-            Новый отсортированный список операций.
-        """
-    # Используем генератор списков для создания нового списка из подходящих операций.
-    return [op for op in operations if op.get("state") == state]
-
-
-def sort_by_date(
-        operations: List[Dict[str, str]],
-        reverse: bool = True
-) -> List[Dict[str, str]]:
+    Returns:
+        Новый отсортированный список операций.
     """
-        Сортирует список операций по дате без преобразования её в datetime.
+    # Мы исключаем операции без даты, чтобы они не попадали в сортировку.
+    return [op for op in operations if op.get("date") and op["state"] == state]
 
-        Args:
-            operations: Список словарей-операций. Каждый словарь должен содержать
-                ключ 'date', формат даты ISO8601.
 
-            reverse: Порядок сортировки. Если True — от новых к старым,
+def sort_by_date(operations: "list[dict[str, str]]",
+                 reverse: bool = True) -> list[dict[str, str]]:
+    """
+    Сортирует список операций по дате без преобразования её в datetime.
+
+    Args:
+        operations: Список словарей-операций. Каждый словарь должен содержать
+                   ключ 'date', формат даты ISO8601.
+        reverse: Порядок сортировки. Если True — от новых к старым,
                 если False — от старых к новым. Значение по умолчанию — True.
 
-        Returns:
-            Отсортированный список операций.
-        """
-    # Сортировка происходит по строковому значению ключа date.
-    # Для формата ISO8601 это работает корректно без преобразования в datetime.
+    Returns:
+        Отсортированный список операций.
+    """
+    # Так как мы уже отфильтровали операции без даты в предыдущем шаге,
+    # здесь можно просто использовать x['date'], т.к. там всегда будет строка.
     return sorted(operations, key=lambda x: x["date"], reverse=reverse)
