@@ -11,12 +11,10 @@ def card_samples():
     return {
         # Валидная карта (16 цифр) и длинный счёт (>= 20 цифр)
         "valid": ["Visa Platinum 7000792289606361", "Account 12345678901234567890"],
-
         # Сюда больше НЕ ПОПАДЁТ '1234', т.к. это валидный короткий счёт.
         "invalid": ["", None, "Just text without numbers"],
-
         # Только длинные счета, чтобы проверить маску через виджет.
-        "long_account": ["Account 12345678901234567890"]
+        "long_account": ["Account 12345678901234567890"],
     }
 
 
@@ -32,10 +30,13 @@ def test_mask_account_card(card_samples, sample_type):
 
         if sample_type == "valid":
             # Для корректных карт проверяем наличие масок.
-            assert isinstance(result, str), f"Валидная карта должна быть замаскирована: {input_str}"
+            assert isinstance(
+                result, str
+            ), f"Валидная карта должна быть замаскирована: {input_str}"
             parts = result.split()
-            assert len(parts) > 1 and any("*" in part for part in parts), \
-                f"Валидная карта должна быть замаскирована: {input_str}"
+            assert len(parts) > 1 and any(
+                "*" in part for part in parts
+            ), f"Валидная карта должна быть замаскирована: {input_str}"
 
         elif sample_type == "long_account":
             # Длинный счёт должен вернуть НЕПУСТУЮ строку!
@@ -48,8 +49,9 @@ def test_mask_account_card(card_samples, sample_type):
 
         else:
             # Все остальные должны возвращать None или исходную строку.
-            assert result is None or result == input_str, \
-                f"Некорректная обработка строки: {input_str}"
+            assert (
+                result is None or result == input_str
+            ), f"Некорректная обработка строки: {input_str}"
 
 
 @pytest.mark.parametrize(
@@ -57,17 +59,16 @@ def test_mask_account_card(card_samples, sample_type):
     [
         ("2019-07-03T18:35:29.512364", "03.07.2019"),
         ("2023-12-31T23:59:59+03:00", "31.12.2023"),
-
         # Некорректные форматы
         ("not a date", None),
         ("2023-13-01", None),  # Неверный месяц
         ("", None),
-        (None, None)
-    ]
+        (None, None),
+    ],
 )
 def test_get_date(iso_string, expected):
     """Проверяет преобразование даты из ISO в DD.MM.ГГГГ."""
     result = get_date(iso_string)
-    assert result == expected, (
-        f"Ошибка при обработке '{iso_string}'. Ожидалось: {expected}, получено: {result}"
-    )
+    assert (
+        result == expected
+    ), f"Ошибка при обработке '{iso_string}'. Ожидалось: {expected}, получено: {result}"

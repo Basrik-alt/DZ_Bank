@@ -69,3 +69,70 @@ TEST_DATA = [
     Исходный код находится в папке src.
     Модульные тесты находятся в отдельной папке tests. Каждый модуль тестируется в отдельном файле (test_masks.py,
     test_widget.py, test_processing.py).
+
+Модуль генераторов банковских операций
+
+В этом модуле реализованы три генератора, которые могут быть использованы при обработке финансовых транзакций.
+1. Генератор номеров банковских карт (card_number_generator)
+
+Функция генерирует случайные номера карт в формате XXXX XXXX XXXX XXXX.
+
+    Параметры:
+        start=0: Нижняя граница диапазона генерации (по умолчанию — минимальный номер карты).
+        stop=9_999_999_999_999: Верхняя граница диапазона (по умолчанию — максимальный номер карты).
+
+    Пример использования:
+
+python
+
+from src.generators import card_number_generator
+
+gen = card_number_generator()
+print(next(gen))  # Пример вывода: '4567 8901 2345 6789'
+
+Для узкого диапазона можно задать точные границы:
+python
+
+custom_gen = card_number_generator(start=1_000_000_000_000, stop=1_000_000_000_000)
+print(next(custom_gen))  # Всегда вернёт один и тот же номер: '0001 0000 0000 0000'
+
+2. Фильтр транзакций по валюте (filter_by_currency)
+
+Генератор-функция фильтрует список транзакций, оставляя только те, у которых валюта совпадает с заданной.
+
+    Параметры:
+        transactions: Список словарей-транзакций.
+        currency_code: Код валюты (например, "RUB" или "USD").
+
+    Пример использования:
+
+python
+
+transactions = [
+    {"id": "1", "operationAmount": {"amount": "100", "currency": {"code": "RUB"}}},
+    {"id": "2", "operationAmount": {"amount": "200", "currency": {"code": "USD"}}}
+]
+
+rub_transactions = list(filter_by_currency(transactions, currency_code="RUB"))
+print(rub_transactions)  # Вывод: [{"id": "1", ...}]
+
+3. Извлечение описаний транзакций (transaction_descriptions)
+
+Генератор извлекает текстовые описания из списка транзакций, игнорируя пустые строки и отсутствующие поля.
+
+    Параметр:  
+        transactions: Список словарей-транзакций.
+
+    Пример использования:
+
+python
+
+transactions = [
+    {"description": ""},                     # Пустая строка будет пропущена
+    {"description": None},                   # Отсутствие текста будет пропущено
+    {"description": "Перевод организации"},
+    {"description": "Оплата услуг"}
+]
+
+descriptions = list(transaction_descriptions(transactions))
+print(descriptions)  # Вывод: ['Перевод организации', 'Оплата услуг']

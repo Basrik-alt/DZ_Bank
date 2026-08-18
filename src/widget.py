@@ -43,17 +43,18 @@ def mask_account_card(account_card_str: str | None) -> str | None:
 
         # Берём всё, что было слева от этого числа,
         # включая слова вроде "Platinum".
-        left_part = number_part[:match.start()]
+        left_part = number_part[: match.start()]
 
         # Собираем полный тип
         full_type = f"{type_} {left_part.strip()}"
 
         # Применяем нужную функцию-маску.
         masked_value = (
-            get_mask_card_number(number) if len(number) == 16 else
+            get_mask_card_number(number)
+            if len(number) == 16
+            else
             # ГИБКАЯ ЛОГИКА: любой длинный номер — это счёт.
-            get_mask_account(number) if len(number) >= 4 else
-            None
+            get_mask_account(number) if len(number) >= 4 else None
         )
 
         # Возвращаем результат с сохранением пробела перед маской.

@@ -1,10 +1,11 @@
 """Модуль обработки банковских операций."""
 
-import typing
-
 # Типы указываются прямо в аннотациях, а не через import List / Dict.
-def filter_by_state(operations: "list[dict[str, str]]",
-                    state: str = "EXECUTED") -> list[dict[str, str]]:
+
+
+def filter_by_state(
+    operations: "list[dict[str, str]]", state: str = "EXECUTED"
+) -> list[dict[str, str]]:
     """
     Возвращает список операций, у которых ключ 'state'
     соответствует переданному значению И дата НЕ пустая.
@@ -20,8 +21,9 @@ def filter_by_state(operations: "list[dict[str, str]]",
     return [op for op in operations if op.get("date") and op["state"] == state]
 
 
-def sort_by_date(operations: "list[dict[str, str]]",
-                 reverse: bool = True) -> list[dict[str, str]]:
+def sort_by_date(
+    operations: "list[dict[str, str]]", reverse: bool = True
+) -> list[dict[str, str]]:
     """
     Сортирует список операций по дате без преобразования её в datetime.
 
