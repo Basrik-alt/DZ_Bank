@@ -26,7 +26,7 @@ def get_currency_rate(currency_code: str) -> float:
         >>> get_currency_rate('USD')
         92.45
     """
-    api_key = os.getenv('EXCHANGE_RATES_API_KEY')
+    api_key = os.getenv("EXCHANGE_RATES_API_KEY")
     if not api_key:
         raise ValueError(
             "API ключ не найден. Укажите EXCHANGE_RATES_API_KEY в .env файле"
@@ -41,12 +41,10 @@ def get_currency_rate(currency_code: str) -> float:
         response.raise_for_status()
         data = response.json()
 
-        if data.get('success'):
-            return data['rates']['RUB']
+        if data.get("success"):
+            return data["rates"]["RUB"]
         else:
-            raise ValueError(
-                f"Ошибка API: {data.get('error', 'Неизвестная ошибка')}"
-            )
+            raise ValueError(f"Ошибка API: {data.get('error', 'Неизвестная ошибка')}")
 
     except requests.exceptions.RequestException as e:
         raise ConnectionError(f"Ошибка при обращении к API: {e}")
@@ -75,14 +73,14 @@ def convert_to_rubles(transaction: Dict[str, Any]) -> float:
         9245.0
     """
     try:
-        operation_amount = transaction.get('operationAmount', {})
+        operation_amount = transaction.get("operationAmount", {})
         if not operation_amount:
             return 0.0
 
-        amount_str = operation_amount.get('amount', '0')
+        amount_str = operation_amount.get("amount", "0")
         amount = float(amount_str)
 
-        currency = operation_amount.get('currency', {})
+        currency = operation_amount.get("currency", {})
 
         # Проверка: если currency это None или пустой словарь
         if currency is None:
@@ -90,18 +88,18 @@ def convert_to_rubles(transaction: Dict[str, Any]) -> float:
         if not currency:
             return 0.0
 
-        currency_code = currency.get('code')
+        currency_code = currency.get("code")
 
         # Если код валюты отсутствует
         if not currency_code:
             return 0.0
 
         # Если валюта уже рубли, возвращаем сумму как есть
-        if currency_code == 'RUB':
+        if currency_code == "RUB":
             return amount
 
         # Для USD и EUR конвертируем через API
-        if currency_code in ['USD', 'EUR']:
+        if currency_code in ["USD", "EUR"]:
             try:
                 rate = get_currency_rate(currency_code)
                 return amount * rate

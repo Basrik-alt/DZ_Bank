@@ -1,9 +1,9 @@
-from datetime import datetime
 import re
+from datetime import datetime
 
 # Импортируем строго те функции, которые требуют преподаватели.
 # Это важно для проверки!
-from .masks import get_mask_card_number, get_mask_account
+from .masks import get_mask_account, get_mask_card_number
 
 
 def mask_account_card(account_card_str: str | None) -> str | None:

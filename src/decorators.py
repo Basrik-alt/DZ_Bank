@@ -2,6 +2,7 @@
 Модуль содержит служебные декораторы.
 Реализован декоратор @log(filename=None), который регистрирует детали выполнения функций.
 """
+
 import logging
 import sys
 from functools import wraps
@@ -37,7 +38,9 @@ def log(filename: Optional[str] = None) -> Callable:
                 message = f"{func.__name__} ok"
             except Exception as e:
                 inputs_str = ", ".join(map(repr, args))
-                kwargs_str = "{" + ", ".join(f"{k}={v!r}" for k, v in kwargs.items()) + "}"
+                kwargs_str = (
+                    "{" + ", ".join(f"{k}={v!r}" for k, v in kwargs.items()) + "}"
+                )
                 kwargs_str = kwargs_str or "{}"
                 message = (
                     f"{func.__name__} error: {type(e).__name__}. "

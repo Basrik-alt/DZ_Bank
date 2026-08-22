@@ -6,7 +6,9 @@ import logging
 from pathlib import Path
 
 
-def setup_logger(name: str, log_file: str, level: int = logging.DEBUG) -> logging.Logger:
+def setup_logger(
+    name: str, log_file: str, level: int = logging.DEBUG
+) -> logging.Logger:
     """
     Настраивает и возвращает логгер с записью в файл.
 
@@ -32,13 +34,13 @@ def setup_logger(name: str, log_file: str, level: int = logging.DEBUG) -> loggin
 
     # Создаем файловый хендлер (перезаписываем при каждом запуске)
     log_path = log_dir / log_file
-    file_handler = logging.FileHandler(log_path, mode='w', encoding='utf-8')
+    file_handler = logging.FileHandler(log_path, mode="w", encoding="utf-8")
     file_handler.setLevel(level)
 
     # Создаем форматтер
     formatter = logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
+        "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
     )
     file_handler.setFormatter(formatter)
 

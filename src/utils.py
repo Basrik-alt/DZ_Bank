@@ -9,7 +9,7 @@ from typing import Any, Dict, List
 from src.logger_config import setup_logger
 
 # Настраиваем логгер для модуля utils
-logger = setup_logger('utils', 'utils.log')
+logger = setup_logger("utils", "utils.log")
 
 
 def read_operations_from_json(file_path: str) -> List[Dict[str, Any]]:
@@ -36,12 +36,14 @@ def read_operations_from_json(file_path: str) -> List[Dict[str, Any]]:
             return []
 
         # Читаем и парсим JSON
-        with open(path, 'r', encoding='utf-8') as file:
+        with open(path, "r", encoding="utf-8") as file:
             data = json.load(file)
 
         # Проверяем, что данные - это список
         if not isinstance(data, list):
-            logger.error(f"Файл {file_path} содержит не список, а {type(data).__name__}")
+            logger.error(
+                f"Файл {file_path} содержит не список, а {type(data).__name__}"
+            )
             return []
 
         # Фильтруем пустые словари

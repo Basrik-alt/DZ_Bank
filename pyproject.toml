@@ -28,7 +28,8 @@ lint = [
 dev = [
     "pytest-cov (>=7.1.0,<8.0.0)",
     "pytest (>=9.1.1,<10.0.0)",
-    "coverage[html] (>=7.15.4,<8.0.0)"
+    "coverage[html] (>=7.15.4,<8.0.0)",
+    "autopep8 (>=2.3.2,<3.0.0)"
 ]
 
 [tool.black]

@@ -3,14 +3,15 @@
 Тесты для модуля генераторов.
 """
 
-import pytest
 import sys
+
+import pytest
 
 sys.path.insert(0, "../")
 from src.generators import (
+    card_number_generator,
     filter_by_currency,
     transaction_descriptions,
-    card_number_generator,
 )
 
 

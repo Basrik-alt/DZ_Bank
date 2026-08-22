@@ -2,7 +2,6 @@
 Модуль для чтения финансовых операций из CSV и Excel файлов.
 """
 
-import csv
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -11,7 +10,7 @@ import pandas as pd
 from src.logger_config import setup_logger
 
 # Настраиваем логгер для модуля
-logger = setup_logger('file_operations', 'file_operations.log')
+logger = setup_logger("file_operations", "file_operations.log")
 
 
 def read_transactions_from_csv(file_path: str) -> List[Dict[str, Any]]:
@@ -45,7 +44,7 @@ def read_transactions_from_csv(file_path: str) -> List[Dict[str, Any]]:
             return []
 
         # Преобразуем DataFrame в список словарей
-        result = df.to_dict('records')
+        result = df.to_dict("records")
 
         logger.info(f"Успешно прочитано {len(result)} транзакций из CSV: {file_path}")
         logger.debug(f"Первые 3 транзакции: {result[:3]}")
@@ -94,7 +93,7 @@ def read_transactions_from_excel(file_path: str) -> List[Dict[str, Any]]:
             return []
 
         # Преобразуем DataFrame в список словарей
-        result = df.to_dict('records')
+        result = df.to_dict("records")
 
         logger.info(f"Успешно прочитано {len(result)} транзакций из Excel: {file_path}")
         logger.debug(f"Первые 3 транзакции: {result[:3]}")

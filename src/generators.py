@@ -1,5 +1,5 @@
-from typing import Generator
 import random
+from typing import Generator
 
 
 def card_number_generator(

@@ -2,25 +2,26 @@
 Тесты для модуля src.decorators.
 Обязательные проверки: консольный вывод, обработка ошибки и запись в файл.
 """
-from src.decorators import log
+
 import os
+
+from src.decorators import log
 
 
 def test_log_success(capsys):
     """
     Проверка успешного выполнения функции (вывод в stderr).
     """
+
     @log()
     def add(a, b):
         return a + b
 
     result = add(2, 3)
 
-    captured = capsys.readouterr() # Логгер пишет именно в stderr!
+    captured = capsys.readouterr()  # Логгер пишет именно в stderr!
 
-    assert "add ok" in captured.err, (
-        "Декоратор должен записать сообщение об успехе"
-    )
+    assert "add ok" in captured.err, "Декоратор должен записать сообщение об успехе"
     assert not captured.out, "Сообщение не должно попадать в stdout"
     assert result == 5, "Функция должна вернуть правильный результат"
 
@@ -29,6 +30,7 @@ def test_log_error(capsys):
     """
     Проверка обработки исключения внутри декорируемой функции.
     """
+
     # Создаём фиктивную функцию, которая всегда бросает ValueError
     def raise_value_error():
         raise ValueError("Test error")
